@@ -2,8 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ui_class/providers/task_management_provider.dart';
 import 'package:flutter_ui_class/screens/UI_page.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(const FlutterUIApp());
 }
 
@@ -44,7 +52,6 @@ class _HomePageState extends State<HomePage> {
 
   void _incrementCounter() {
     _counter++;
-    print('Counter value: $_counter');
     setState(() {});
   }
 

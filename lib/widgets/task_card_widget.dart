@@ -1,30 +1,41 @@
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/task_management_provider.dart';
 
 class TaskCardWidget extends StatelessWidget {
   final String title;
   final String subtitle;
-  final IconData? icon;
+  final int icon;
+  final String id;
 
-  final VoidCallback? onTap;
-
-  const TaskCardWidget({super.key, required this.title, required this.subtitle, this.icon, this.onTap});
+  const TaskCardWidget({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.id,
+  });
 
   @override
   Widget build(BuildContext context) {
-
-    void _handleTap() {
-      print("The card was tapped for $title: $subtitle");
-    }
-
     return Card(
-      elevation: 1,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      elevation: 3,
+      margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
-        title: Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+        leading: Icon(Icons.task, color: Colors.purpleAccent),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(subtitle),
-        leading: icon != null ? Icon(icon) : Icon(Icons.task),
+
         trailing: IconButton(
-          onPressed: onTap ?? _handleTap,
-          icon: Icon(Icons.arrow_forward_ios),
+          icon: const Icon(Icons.delete, color: Colors.red),
+          onPressed: () {
+            Provider.of<TaskManagementProvider>(context, listen: false)
+                .deleteTask(id);
+          },
         ),
       ),
     );
