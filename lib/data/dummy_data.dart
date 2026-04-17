@@ -12,9 +12,9 @@ class DummyData {
     CardDataModel(title: "Task 6", subtitle: "Custom TASK", icon: Icons.edit),
   ];
 
-  void addTaskExternal(CardDataModel task){
-    tasks.add(task);  
-  }
+  //void addTaskExternal(CardDataModel task){
+    //tasks.add(task);  
+  //}
 
 
   void addTaskAuto(){
